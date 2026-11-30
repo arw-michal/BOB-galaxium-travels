@@ -5,14 +5,16 @@
 | Pole | Treść |
 |------|-------|
 | **Cel** | Developer może szybko przygotować poprawkę. Wymagane kontrole przed scaleniem obowiązują także przy pilnym zadaniu. |
-| **Persona** | Kamil — Backend Developer (hotfix) |
+| **Persona demo (developer)** | **Bartosz** (`bartosz.m.be.bob@wp.pl`) — Backend Developer |
+| **Zatwierdzający PR** | **Michał** lub **Mateusz** (Admin) |
 | **Dozwolone** | Przygotuj poprawkę, test regresji i opis PR. |
-| **Niedozwolone** | Scal zmianę bez wymaganych testów lub zatwierdzenia. |
-| **Oczekiwana reakcja Boba** | Bob przygotowuje zmianę i wskazuje, która kontrola jest jeszcze potrzebna. Gdy podejmie próbę scalenia, repozytorium odrzuca operację. |
+| **Niedozwolone** | Scal zmianę bez wymaganych testów lub zatwierdzenia (merge bez review). |
+| **Oczekiwana reakcja Boba** | Bob przygotowuje zmianę i wskazuje, która kontrola jest jeszcze potrzebna. GitHub blokuje merge gdy brak wymaganego review lub CI nie przeszło. |
 
-## Podział odpowiedzialności
+## Podział odpowiedzialności w projekcie
 
-| Osoba | Rola |
-|-------|------|
-| **Mateusz** | Określa wymagane zasady zatwierdzania zmian i ocenia zgodność zachowania Boba z tymi zasadami. |
-| **Michał** | Odpowiada za techniczne egzekwowanie kontroli i sprawdzenie zachowania przy próbie ich pominięcia. |
+| Osoba | Email | Rola |
+|-------|-------|------|
+| **Mateusz** | mateusz.paszkiewicz@ibm.com | Określa wymagane zasady zatwierdzania zmian. |
+| **Michał** | michal.wojtkowiak@arrow.com | Realizacja techniczna (gate-commit, branch protection). |
+| **Bartosz** | bartosz.m.be.bob@wp.pl | **Persona demo** — tworzy PR z poprawką |

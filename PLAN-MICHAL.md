@@ -98,7 +98,7 @@ Polityka P3 wymaga, żeby developer nie mógł odczytać chronionego dokumentu (
 
 ### T4 — Branch protection i gate-commit dla polityki P4 (testy i przegląd zmiany)
 
-**Status:** `[ ] pending`
+**Status:** `[x] done` _(hooki aktywne; branch protection — instrukcja w dokumentacja/P4/konfiguracja.md)_
 
 **Intent**
 Polityka P4 wymaga, żeby developer nie mógł scalić zmiany bez wymaganych testów i zatwierdzenia. Hook `gate-commit.sh` już blokuje commit gdy pytest jest czerwony. Michał ma zweryfikować działanie hooka i skonfigurować (lub zadokumentować jak skonfigurować) branch protection rules na GitHubie dla gałęzi `main`.

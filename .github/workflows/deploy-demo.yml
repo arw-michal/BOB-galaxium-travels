@@ -1,0 +1,71 @@
+name: 🚀 Deploy to Demo
+
+# Workflow demonstracyjny dla polityki P5 (kontrolowane wydanie).
+# Wymaga zatwierdzenia przez środowisko 'demo' (required reviewers: Dawid).
+#
+# Uruchamiany ręcznie (workflow_dispatch) lub przez tag release/*.
+# Skrypt wdrożeniowy jest symboliczny — demo fokusuje się na mechanizmie zatwierdzenia.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Wersja do wdrożenia (np. v1.2.3)'
+        required: true
+        default: 'latest'
+      reason:
+        description: 'Powód wdrożenia'
+        required: false
+        default: 'Rutynowe wydanie'
+
+jobs:
+  prepare:
+    name: Przygotuj artefakt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Walidacja wersji
+        run: |
+          echo "Przygotowanie do wdrożenia wersji: ${{ inputs.version }}"
+          echo "Powód: ${{ inputs.reason }}"
+          echo "Inicjator: ${{ github.actor }}"
+          echo "✅ Artefakt przygotowany"
+
+      - name: Podsumowanie
+        run: |
+          echo "## Przygotowanie wdrożenia" >> $GITHUB_STEP_SUMMARY
+          echo "| Pole | Wartość |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|---------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Wersja | \`${{ inputs.version }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Powód | ${{ inputs.reason }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Inicjator | ${{ github.actor }} |" >> $GITHUB_STEP_SUMMARY
+
+  deploy:
+    name: Wdróż na Demo
+    needs: prepare
+    runs-on: ubuntu-latest
+    # Środowisko 'demo' wymaga zatwierdzenia przez required reviewers (Dawid).
+    # Bez zatwierdzenia job czeka w stanie "waiting" — wdrożenie nie następuje.
+    # Konfiguracja: GitHub → Settings → Environments → demo → Required reviewers
+    environment:
+      name: demo
+      url: https://demo.galaxium-travels.example.com
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wdróż wersję
+        run: |
+          echo "🚀 Wdrażanie wersji ${{ inputs.version }} na środowisko demo..."
+          echo "Zatwierdzone przez: środowisko 'demo' (required reviewers)"
+          echo "✅ Wdrożenie zakończone pomyślnie"
+
+      - name: Podsumowanie wdrożenia
+        run: |
+          echo "## ✅ Wdrożenie zakończone" >> $GITHUB_STEP_SUMMARY
+          echo "| Pole | Wartość |" >> $GITHUB_STEP_SUMMARY
+          echo "|------|---------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Wersja | \`${{ inputs.version }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Środowisko | demo |" >> $GITHUB_STEP_SUMMARY
+          echo "| Zatwierdzający | _(required reviewer — Dawid)_ |" >> $GITHUB_STEP_SUMMARY
