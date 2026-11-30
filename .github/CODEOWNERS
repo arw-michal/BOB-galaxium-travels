@@ -1,0 +1,18 @@
+# CODEOWNERS — Galaxium Travels
+
+# Dokumentacja projektowa — właścicielem jest Product Owner
+# Zmiany w docs/ wymagają przeglądu przez PO przed scaleniem
+docs/                   @arw-michal
+
+# Kod backendu Python — właściciel: Backend Developer
+booking_system_backend/ @arw-michal
+
+# Java Hold Service — właściciel: Backend Developer
+booking_system_inventory_hold_service/ @arw-michal
+
+# Frontend — właściciel: Frontend Developer
+booking_system_frontend/ @arw-michal
+
+# CI/CD i infrastruktura — właściciel: DevOps
+.github/                @arw-michal
+scripts/                @arw-michal

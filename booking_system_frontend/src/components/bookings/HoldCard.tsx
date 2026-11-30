@@ -89,7 +89,7 @@ export const HoldCard = ({ storedHold, flight, onAction }: HoldCardProps) => {
             )}
           </h3>
           <p className="mt-1 text-xs text-star-white/55">
-            {seatClassLabel(storedHold.seatClass)} · {isExpired ? 'The seat is back on sale.' : 'Seat reserved for you.'}
+            {seatClassLabel(storedHold.seatClass)} · {isExpired ? 'Your reservation has expired — the seat is back on sale. Book again to secure your spot.' : 'Seat reserved for you. Confirm before the timer runs out.'}
           </p>
           <p className="mt-2 truncate font-mono text-[11px] text-star-white/40">Hold {storedHold.holdId}</p>
         </div>

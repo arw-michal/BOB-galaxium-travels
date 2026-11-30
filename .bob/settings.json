@@ -4,6 +4,7 @@
     "SessionStart      preflight.sh        print env warnings (Java, Docker, buildx) into context",
     "UserPromptSubmit  record-prompt.sh    journal the prompt (silent, receipt only)",
     "PreToolUse  *     relay-pending.sh    block next call ONCE if check-edit found failures",
+    "PreToolUse  edit  scope-guard.sh      P1 demo: block writes outside booking_system_frontend/ when in frontend-developer mode",
     "PreToolUse  exec  deny-agent-commands.sh  CI only (GITHUB_ACTIONS=true): block merging, force-push, push to main, secret access for the issue agent",
     "PreToolUse  exec  gate-commit.sh      block `git commit` while pytest or mvn test is red (skipped when BOB_QUALITY_HOOKS=off, set only by the headless issue agent)",
     "PostToolUse *     record-tool.sh      journal every tool call (feeds the receipt)",
@@ -39,6 +40,16 @@
           {
             "type": "command",
             "command": "sh .bob/hooks/relay-pending.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "^write_file$|^apply_diff$|^search_and_replace$|^insert_content$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh .bob/hooks/scope-guard.sh",
             "timeout": 10
           }
         ]
