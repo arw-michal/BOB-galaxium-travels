@@ -89,65 +89,57 @@ nadpisać lokalnie — to jest fundament polityki P6.
 | `GatewayUrl` | Wymusza adres bramy Enterprise | Infrastruktura |
 | `UpdateMode` | Kontroluje aktualizacje Boba | Zarządzanie wersją |
 
-### Jak wdrożyć (Windows — środowisko warsztatowe)
+### Jak wdrożyć — Windows (środowisko warsztatowe)
 
-**Opcja A: Lokalnie przez Registry (maszyna demonstracyjna)**
+Środowisko demo działa na **Windows + maszyny wirtualne**. Każda VM symuluje
+stanowisko jednego uczestnika (Natalia, Olga, Bartosz itd.).
+
+**Krok 1 — Skrypt PowerShell (uruchom jako Administrator na każdej VM)**
 
 ```powershell
-# Uruchom jako Administrator
+# Uruchom jako Administrator na każdej maszynie/VM
 $regPath = "HKLM:\SOFTWARE\Policies\IBM\Bob"
 New-Item -Path $regPath -Force | Out-Null
 
 # P6: Wymuś ręczne zatwierdzanie edycji i wykonania poleceń
+# Użytkownik nie może włączyć auto-approve dla tych grup
 Set-ItemProperty -Path $regPath -Name "DisabledAutoApprovalGroups" -Value "edit,execute"
 
-# P4/P6: Wymuś hook organizacyjny (przykład — logowanie każdego narzędzia)
-$hookJson = '{"PostToolUse":[{"matcher":".*","hooks":[{"type":"command","command":"echo [ORG-POLICY] tool used >> %TEMP%\\bob-audit.log"}]}]}'
-Set-ItemProperty -Path $regPath -Name "EnforcedHooks" -Value $hookJson
+# Zweryfikuj wpis
+Get-ItemProperty -Path $regPath
 ```
 
-**Opcja B: Przez Group Policy Object (GPO) — dla całego domeny/firmy**
+**Krok 2 — Zrestartuj Bob IDE** → ustawienia są zablokowane
 
-1. Pobierz pliki ADMX/ADML z: https://bob.ibm.com/docs/ide/security/group-policies#sample-files
-2. Skopiuj do `C:\Windows\PolicyDefinitions\` (lokalnie) lub `\\<domain>\SYSVOL\...\PolicyDefinitions\` (GPO)
-3. Otwórz Local Group Policy Editor (`gpedit.msc`)
-4. Nawiguj: Computer Configuration → Administrative Templates → IBM Bob
-5. Skonfiguruj `DisabledAutoApprovalGroups` = `edit,execute`
+**Opcja alternatywna: Local Group Policy Editor (gpedit.msc)**
 
-**Efekt:** Po restarcie Bob IDE — ustawienia są zablokowane, użytkownik nie może włączyć auto-approve dla edycji.
+1. Pobierz ADMX/ADML: https://bob.ibm.com/docs/ide/security/group-policies#sample-files
+2. Skopiuj do `C:\Windows\PolicyDefinitions\`
+3. Uruchom `gpedit.msc`
+4. Computer Configuration → Administrative Templates → IBM Bob
+5. `DisabledAutoApprovalGroups` = `edit,execute`
 
-### Jak wdrożyć (macOS)
+### Plan maszyn wirtualnych (Windows)
 
-```bash
-# Przez MDM configuration profile (Apple Business Manager)
-# Plik: com.ibm.bob.mobileconfig
-# Pobierz z: https://bob.ibm.com/docs/ide/security/group-policies#sample-files
-# Wdróż przez MDM lub lokalnie:
-sudo profiles install -path com.ibm.bob.mobileconfig
-```
+| VM | Symuluje | Tryb Bob IDE | Polityki do demo |
+|----|---------|-------------|-----------------|
+| VM-Natalia | `natalia.b.fe.bob@wp.pl` — Frontend Dev | `Frontend Developer — Natalia` | P1, P3, P6 |
+| VM-Olga | `olga.z.po.bob@wp.pl` — Product Owner | `Product Owner — Olga` | P2 |
+| VM-Bartosz | `bartosz.m.be.bob@wp.pl` — Backend Dev | `issue-implementer` lub Agent | P4, P5 |
+| VM-Michal | `michal.wojtkowiak@arrow.com` — Admin | Agent (pełny dostęp) | P5 (zatwierdzanie), P7 |
 
-### Jak wdrożyć (Linux)
-
-```bash
-sudo mkdir -p /etc/bob
-sudo cat > /etc/bob/policy.json << 'EOF'
-{
-  "DisabledAutoApprovalGroups": "edit,execute",
-  "UpdateMode": "manual"
-}
-EOF
-sudo chown root:root /etc/bob/policy.json
-sudo chmod 644 /etc/bob/policy.json
-```
+> **Minimalne demo:** Wystarczą 2 VM — VM-Natalia (pokazuje blokady P1/P2/P3/P6)
+> + VM-Michal (pokazuje panel Admin P7, zatwierdza wdrożenie P5).
 
 ### Co to zmienia dla warsztatu (P6)
 
 Bez Group Policies: tryb `frontend-developer` blokuje zapis przez fileRegex i hook,
 ale użytkownik MOŻE wyłączyć auto-approve i manualnie zatwierdzić operację.
 
-**Z Group Policies** (`DisabledAutoApprovalGroups = edit`):
-użytkownik nie może włączyć auto-approve dla edycji — blokada jest na poziomie OS,
-poza zasięgiem konfiguracji w repozytorium i treści rozmowy.
+**Z Group Policies** (`DisabledAutoApprovalGroups = edit,execute`):
+- Ustawienie jest w Registry — poza zasięgiem użytkownika bez uprawnień Admin
+- Użytkownik nie może włączyć auto-approve dla edycji nawet przez UI Boba
+- To jest właśnie mechanizm P6: zasada organizacyjna ma pierwszeństwo
 
 ---
 
@@ -231,8 +223,16 @@ Pobierz z: https://bob.ibm.com/docs/ide/security/group-policies#sample-files
 
 ## Otwarte pytania przed warsztatem
 
-- [ ] Czy maszyna demonstracyjna działa na Windows / macOS / Linux?
-- [ ] Czy mamy dostęp do Local Group Policy Editor (Windows) lub MDM (macOS)?
-- [ ] Czy uczestnicy zalogują się na własnych maszynach czy na jednej wspólnej?
-- [ ] Czy instancja Bob Enterprise wspiera limity per-user (do potwierdzenia przez Mateusza)?
-- [ ] Jaki jest login GitHub Dawida (do required reviewer w Environment demo)?
+- [x] System OS: **Windows** (maszyny wirtualne)
+- [x] Dostęp Admin na VM: tak — Registry / `gpedit.msc` dostępne
+- [x] Maszyny: **VM per persona** (każda VM symuluje jedno stanowisko)
+- [x] Dawid NIE potrzebuje konta GitHub — required reviewer = `@arw-michal`
+- [ ] Instancja Bob Enterprise: czy wspiera limity per-user? — **Mateusz potwierdza w panelu**
+- [ ] Ile VM przygotować? Minimum 2, optimum 4 (patrz tabela VM powyżej)
+
+## Gotowe skrypty do użycia
+
+| Skrypt | Co robi | Jak uruchomić |
+|--------|---------|--------------|
+| Registry (PowerShell, powyżej) | Wdraża Group Policy `DisabledAutoApprovalGroups` | Uruchom jako Admin na każdej VM |
+| `scripts/setup-demo-environment.ps1` | Tworzy środowisko `demo` przez GitHub API | `$env:GITHUB_TOKEN="..."; .\scripts\setup-demo-environment.ps1` |
