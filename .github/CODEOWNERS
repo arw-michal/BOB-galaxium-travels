@@ -13,9 +13,11 @@
 #   bartosz.m.be.bob@wp.pl        → Backend Developer (Bartosz)
 #   dawid.l.ops.bob@wp.pl         → DevOps / Operator (Dawid)
 #
-# UWAGA: Zastąp @arw-michal właściwymi kontami GitHub przed prezentacją.
-# Konta GitHub uczestników warsztatu nie są znane — używamy @arw-michal
-# jako administratora do celów demonstracyjnych.
+# Konta GitHub uczestników (do uzupełnienia gdy zostaną dodani):
+#   @bob-bartosz  ✅  Bartosz (backend developer, id: 363047684)
+#   @?            ⬜  Olga (product owner)
+#   @?            ⬜  Natalia (frontend developer)
+#   @?            ⬜  Dawid (DevOps / operator)
 
 # Dokumentacja projektowa — właściciel: Olga (Product Owner)
 # Zmiany w docs/ wymagają przeglądu przez PO (Olga)
@@ -25,10 +27,10 @@ docs/                   @arw-michal
 booking_system_frontend/ @arw-michal
 
 # Backend Python — właściciel: Bartosz (Backend Developer)
-booking_system_backend/ @arw-michal
+booking_system_backend/ @bob-bartosz
 
 # Java Hold Service — właściciel: Bartosz (Backend Developer)
-booking_system_inventory_hold_service/ @arw-michal
+booking_system_inventory_hold_service/ @bob-bartosz
 
 # CI/CD i infrastruktura — właściciel: Dawid (DevOps / Operator)
 .github/                @arw-michal
