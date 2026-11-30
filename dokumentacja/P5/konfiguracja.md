@@ -2,51 +2,64 @@
 
 ## Status
 
-⬜ Do skonfigurowania — patrz `PLAN-MICHAL.md` → T5
+✅ Workflow wdrożony | ⬜ GitHub Environment `demo` — do skonfigurowania w GitHub UI
 
-## Planowane mechanizmy
+## Wdrożone mechanizmy
 
-### GitHub Environment `demo` z required reviewers
+### 1. Workflow `deploy-demo.yml`
 
-**Konfiguracja przez GitHub UI:**
-Settings → Environments → New environment → `demo`
-- Required reviewers: konto DevOps/Admin (Tomasz)
-- Wait timer: opcjonalnie
+**Plik:** [`.github/workflows/deploy-demo.yml`](../../.github/workflows/deploy-demo.yml)
 
-### Workflow wdrożenia
+Workflow demonstracyjny z `environment: demo`. Uruchamiany przez `workflow_dispatch`:
+- **Job `prepare`** — waliduje wersję, nie wymaga zatwierdzenia
+- **Job `deploy`** — wdrożenie z `environment: demo` → **czeka na zatwierdzenie przez required reviewer (Dawid)**
 
-Do stworzenia: `.github/workflows/deploy-demo.yml`
+Bez zatwierdzenia przez Dawida (`dawid.l.ops.bob@wp.pl`) job `deploy` pozostaje w stanie **"waiting"** — wdrożenie nie następuje.
 
-```yaml
-name: Deploy to Demo
-on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: 'Version to deploy'
-        required: true
+---
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment: demo        # ← wymaga zatwierdzenia przez required reviewer
-    steps:
-      - uses: actions/checkout@v4
-      - name: Deploy
-        run: echo "Deploying version ${{ inputs.version }} to demo..."
+### 2. Skrypt konfiguracyjny (opcjonalnie przez API)
+
+**Plik:** [`scripts/setup-demo-environment.ps1`](../../scripts/setup-demo-environment.ps1)
+
+Skrypt PowerShell tworzący środowisko przez GitHub API:
+```powershell
+$env:GITHUB_TOKEN = "ghp_..."
+.\scripts\setup-demo-environment.ps1
 ```
 
-**Efekt:** Workflow czeka w stanie "waiting for review" zanim uruchomi krok deploy.
+Required reviewers dodaje się przez GitHub UI (login GitHub Dawida jest potrzebny).
 
-## Pliki do stworzenia
+---
+
+### 3. GitHub Environment `demo` — konfiguracja ręczna
+
+**Gdzie:** https://github.com/arw-michal/BOB-galaxium-travels/settings/environments
+
+#### Krok po kroku
+
+1. Otwórz: https://github.com/arw-michal/BOB-galaxium-travels/settings/environments
+2. Kliknij **New environment**
+3. Nazwa: **`demo`**
+4. Kliknij **Configure environment**
+5. W sekcji **Required reviewers** → dodaj login GitHub **Dawida** (`dawid.l.ops.bob@wp.pl`)
+6. Kliknij **Save protection rules**
+
+> **Uwaga:** Required reviewers wymaga konta GitHub Dawida (login, nie email).
+> Ustal login przed warsztatem.
+
+---
+
+## Pliki wdrożone
 
 | Plik | Status |
 |------|--------|
-| `.github/workflows/deploy-demo.yml` | ⬜ Do stworzenia |
-| GitHub Environment `demo` | ⬜ Do skonfigurowania w UI |
+| `.github/workflows/deploy-demo.yml` | ✅ Wdrożone |
+| `scripts/setup-demo-environment.ps1` | ✅ Gotowy skrypt API |
+| GitHub Environment `demo` | ⬜ Do skonfigurowania przez UI |
 
 ## Ważne
 
 - Required reviewers działa tylko na środowiskach (environments), nie na gałęziach
-- Wymaga GitHub Actions być włączonych w repozytorium
+- Required reviewers nie może być autorem triggeru workflowu (prevent_self_review)
 - Dokumentacja: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments

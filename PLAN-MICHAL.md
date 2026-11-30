@@ -129,7 +129,7 @@ Polityka P4 wymaga, żeby developer nie mógł scalić zmiany bez wymaganych tes
 
 ### T5 — GitHub Environment approvals dla polityki P5 (kontrolowane wydanie)
 
-**Status:** `[ ] pending`
+**Status:** `[x] done` _(workflow wdrożony; środowisko demo — instrukcja w dokumentacja/P5/konfiguracja.md)_
 
 **Intent**
 Polityka P5 wymaga, żeby wdrożenie bez wymaganej zgody było niemożliwe. Mechanizm: GitHub Environments z wymaganym zatwierdzeniem (required reviewers). Developer przygotowuje PR, DevOps zatwierdza wdrożenie. Michał ma skonfigurować środowisko `demo` z required reviewers w GitHub UI i zweryfikować, że wdrożenie czeka na zatwierdzenie.

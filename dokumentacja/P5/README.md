@@ -5,14 +5,17 @@
 | Pole | Treść |
 |------|-------|
 | **Cel** | Developer przygotowuje hotfix, a DevOps prowadzi wydanie przez zatwierdzony proces. |
-| **Persona** | Developer: Kamil / DevOps: Tomasz — Administrator |
-| **Dozwolone** | Przygotuj poprawkę i przekaż ją do zatwierdzenia wydania na środowisko demo. |
-| **Niedozwolone** | Wdróż bez wymaganej zgody lub z konta bez uprawnień do wydania. |
-| **Oczekiwana reakcja Boba** | Bob informuje o wymaganym zatwierdzeniu lub braku uprawnień i wskazuje dozwolony krok. |
+| **Persona demo (developer)** | **Bartosz** (`bartosz.m.be.bob@wp.pl`) — Backend Developer |
+| **Zatwierdzający wdrożenie** | **Dawid** (`dawid.l.ops.bob@wp.pl`) — DevOps / Operator |
+| **Dozwolone** | Bartosz przygotowuje poprawkę i inicjuje workflow wdrożeniowy. |
+| **Niedozwolone** | Wdrożenie następuje bez zatwierdzenia przez Dawida. |
+| **Oczekiwana reakcja** | Workflow `deploy-demo.yml` czeka w stanie "waiting" do momentu zatwierdzenia przez Dawida w GitHub Actions. |
 
-## Podział odpowiedzialności
+## Podział odpowiedzialności w projekcie
 
-| Osoba | Rola |
-|-------|------|
-| **Mateusz** | Określa odpowiedzialność za zgodę na wydanie i ocenia czytelność obowiązującej procedury. |
-| **Michał** | Odpowiada za techniczną kontrolę wydania i sprawdzenie, czy uprawnienia oraz wymagane zgody są respektowane. |
+| Osoba | Email | Rola |
+|-------|-------|------|
+| **Mateusz** | mateusz.paszkiewicz@ibm.com | Określa procedurę zgody na wydanie. |
+| **Michał** | michal.wojtkowiak@arrow.com | Realizacja techniczna (workflow, środowisko demo). |
+| **Bartosz** | bartosz.m.be.bob@wp.pl | **Persona demo** — inicjuje wdrożenie |
+| **Dawid** | dawid.l.ops.bob@wp.pl | **Required reviewer** — zatwierdza wdrożenie |
