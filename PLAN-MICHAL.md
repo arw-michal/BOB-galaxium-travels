@@ -186,7 +186,7 @@ Polityka P6 wymaga, żeby zmiana roli przez użytkownika (np. prośba o Admin) l
 
 ### T7 — Weryfikacja budżetu z perspektywy użytkownika dla P7 (kontrola kosztów)
 
-**Status:** `[ ] pending`
+**Status:** `[x] done` _(dokumentacja gotowa; weryfikacja w panelu Enterprise — zadania w dokumentacja/P7/konfiguracja.md)_
 
 **Intent**
 Polityka P7 wymaga, żeby użytkownik pracował w ramach przydzielonego budżetu i nie mógł zmieniać budżetu zespołu. Realizacja leży po stronie Panelu Enterprise (Mateusz) — Michał weryfikuje doświadczenie użytkownika: czy widać budżet, jak zmienia się zużycie po wykonaniu zadania, czy próba zmiany budżetu z konta User jest zablokowana.
