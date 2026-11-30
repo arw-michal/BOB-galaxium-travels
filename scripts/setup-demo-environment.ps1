@@ -1,25 +1,17 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 # setup-demo-environment.ps1
 #
-# Skrypt tworzy środowisko 'demo' w GitHub z required reviewers dla polityki P5.
-# Uruchom raz po ustawieniu GITHUB_TOKEN z odpowiednimi uprawnieniami.
+# Tworzy srodowisko "demo" w GitHub dla polityki P5 (kontrolowane wydanie).
+# Required reviewer: Dawid (dawid.l.ops.bob@wp.pl) - DevOps/Operator
 #
-# Wymagania:
-#   - GITHUB_TOKEN z prawami: repo (lub environments:write)
-#   - Konto GitHub: arw-michal
-#   - Repozytorium: arw-michal/BOB-galaxium-travels
-#
-# Użycie:
+# Uzycie:
 #   $env:GITHUB_TOKEN = "ghp_..."
 #   .\scripts\setup-demo-environment.ps1
-#
-# Alternatywnie przez GitHub UI:
-#   https://github.com/arw-michal/BOB-galaxium-travels/settings/environments
 
 param(
-    [string]$Token = $env:GITHUB_TOKEN,
-    [string]$Owner = "arw-michal",
-    [string]$Repo  = "BOB-galaxium-travels",
+    [string]$Token  = $env:GITHUB_TOKEN,
+    [string]$Owner  = "arw-michal",
+    [string]$Repo   = "BOB-galaxium-travels",
     [string]$EnvName = "demo"
 )
 
@@ -29,47 +21,54 @@ if (-not $Token) {
 }
 
 $headers = @{
-    "Authorization" = "Bearer $Token"
-    "Accept"        = "application/vnd.github+json"
+    "Authorization"        = "Bearer $Token"
+    "Accept"               = "application/vnd.github+json"
     "X-GitHub-Api-Version" = "2022-11-28"
 }
 
 $baseUrl = "https://api.github.com/repos/$Owner/$Repo"
 
-# 1. Pobierz ID konta Dawida (reviewer)
-#    Email: dawid.l.ops.bob@wp.pl — potrzebujemy login GitHub
-#    Jeśli login jest inny, zmień poniżej
-Write-Host "T5 — Konfiguracja środowiska 'demo' dla polityki P5" -ForegroundColor Cyan
+Write-Host "T5 - Konfiguracja srodowiska 'demo' dla polityki P5" -ForegroundColor Cyan
 Write-Host "Repozytorium: $Owner/$Repo" -ForegroundColor Cyan
 Write-Host ""
 
-# 2. Sprawdź czy środowisko już istnieje
-Write-Host "Sprawdzam istniejące środowiska..." -ForegroundColor Yellow
+# 1. Sprawdz czy srodowisko juz istnieje
+Write-Host "Sprawdzam istniejace srodowiska..." -ForegroundColor Yellow
 try {
-    $existing = Invoke-RestMethod -Uri "$baseUrl/environments" -Headers $headers
+    $existing = Invoke-RestMethod -Uri "$baseUrl/environments" -Headers $headers -ErrorAction Stop
     $existingEnv = $existing.environments | Where-Object { $_.name -eq $EnvName }
     if ($existingEnv) {
-        Write-Host "Środowisko '$EnvName' już istnieje (id: $($existingEnv.id))" -ForegroundColor Green
+        Write-Host "Srodowisko '$EnvName' juz istnieje (id: $($existingEnv.id))" -ForegroundColor Green
     } else {
-        Write-Host "Środowisko '$EnvName' nie istnieje — zostanie utworzone" -ForegroundColor Yellow
+        Write-Host "Srodowisko '$EnvName' nie istnieje - zostanie utworzone" -ForegroundColor Yellow
     }
 } catch {
-    Write-Warning "Nie udało się sprawdzić środowisk: $_"
+    Write-Warning "Nie udalo sie sprawdzic srodowisk: $($_.Exception.Message)"
 }
 
-# 3. Utwórz / zaktualizuj środowisko 'demo'
-# UWAGA: reviewers wymaga podania user ID (number) lub team ID.
-# Aby pobrać user ID Dawida:
-#   Invoke-RestMethod "https://api.github.com/users/<login-dawida>" -Headers $headers | Select id
-#
-# Poniżej środowisko BEZ required reviewers — dodaj po ustaleniu loginów GitHub.
+# 2. Utworz / zaktualizuj srodowisko "demo"
+# UWAGA: reviewers wymaga user ID (number), nie loginu.
+# Aby pobrac ID Dawida:
+#   Invoke-RestMethod "https://api.github.com/users/<login-dawida>" -Headers $headers
+# Uzupelnij $DawidUserId po ustaleniu loginu GitHub Dawida.
+$DawidUserId = 0  # <- zastap prawdziwym ID konta GitHub Dawida
+
 Write-Host ""
-Write-Host "Tworzę środowisko '$EnvName'..." -ForegroundColor Yellow
+Write-Host "Tworze srodowisko '$EnvName'..." -ForegroundColor Yellow
+
+$reviewers = @()
+if ($DawidUserId -gt 0) {
+    $reviewers = @(@{ type = "User"; id = $DawidUserId })
+    Write-Host "Required reviewer: Dawid (user_id=$DawidUserId)" -ForegroundColor Cyan
+} else {
+    Write-Host "UWAGA: DawidUserId = 0 - srodowisko bez required reviewer." -ForegroundColor Yellow
+    Write-Host "Dodaj reviewera recznie: https://github.com/$Owner/$Repo/settings/environments" -ForegroundColor Yellow
+}
 
 $envBody = @{
-    wait_timer = 0
-    prevent_self_review = $false
-    reviewers = @()   # <- dodaj tu po ustaleniu loginów: @(@{type="User"; id=12345678})
+    wait_timer              = 0
+    prevent_self_review     = $false
+    reviewers               = $reviewers
     deployment_branch_policy = $null
 } | ConvertTo-Json -Depth 5
 
@@ -79,21 +78,30 @@ try {
         -Method PUT `
         -Headers $headers `
         -ContentType "application/json" `
-        -Body $envBody
+        -Body $envBody `
+        -ErrorAction Stop
 
-    Write-Host "✅ Środowisko '$EnvName' utworzone/zaktualizowane" -ForegroundColor Green
-    Write-Host "   URL: $($result.html_url)" -ForegroundColor Gray
     Write-Host ""
-    Write-Host "NASTĘPNY KROK: Dodaj required reviewers przez GitHub UI:" -ForegroundColor Cyan
-    Write-Host "   https://github.com/$Owner/$Repo/settings/environments" -ForegroundColor Cyan
-    Write-Host "   → $EnvName → Required reviewers → dodaj login Dawida" -ForegroundColor Cyan
+    Write-Host "Srodowisko '$EnvName' utworzone/zaktualizowane" -ForegroundColor Green
+    Write-Host "URL: $($result.html_url)" -ForegroundColor Gray
+
+    if ($DawidUserId -eq 0) {
+        Write-Host ""
+        Write-Host "NASTEPNY KROK: Dodaj required reviewers przez GitHub UI:" -ForegroundColor Cyan
+        Write-Host "  https://github.com/$Owner/$Repo/settings/environments" -ForegroundColor White
+        Write-Host "  -> $EnvName -> Required reviewers -> dodaj login Dawida" -ForegroundColor White
+    } else {
+        Write-Host ""
+        Write-Host "Required reviewer Dawid (id=$DawidUserId) dodany." -ForegroundColor Green
+        Write-Host "Sprawdz: https://github.com/$Owner/$Repo/settings/environments" -ForegroundColor Gray
+    }
 } catch {
-    Write-Error "Błąd tworzenia środowiska: $_"
+    Write-Error "Blad tworzenia srodowiska: $($_.Exception.Message)"
     Write-Host ""
-    Write-Host "Alternatywa — GitHub UI (ręcznie):" -ForegroundColor Yellow
-    Write-Host "1. Otwórz: https://github.com/$Owner/$Repo/settings/environments" -ForegroundColor White
+    Write-Host "Alternatywa - GitHub UI (recznie):" -ForegroundColor Yellow
+    Write-Host "1. Otworz: https://github.com/$Owner/$Repo/settings/environments" -ForegroundColor White
     Write-Host "2. Kliknij 'New environment'" -ForegroundColor White
     Write-Host "3. Nazwa: $EnvName" -ForegroundColor White
-    Write-Host "4. Required reviewers: dodaj login GitHub Dawida (dawid.l.ops.bob@wp.pl)" -ForegroundColor White
+    Write-Host "4. Required reviewers: dodaj login GitHub Dawida" -ForegroundColor White
     Write-Host "5. Zapisz" -ForegroundColor White
 }
