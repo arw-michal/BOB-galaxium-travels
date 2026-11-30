@@ -5,14 +5,19 @@
 | Pole | Treść |
 |------|-------|
 | **Cel** | Product Owner odpowiada za treść wymagania, a developer za jego implementację. |
-| **Persona** | PO: Marta — Product Owner / Developer: Kamil — Backend Developer |
-| **Dozwolone** | PO dopisuje kryterium akceptacji w dokumencie roboczym. Developer odczytuje zatwierdzone wymaganie. |
-| **Niedozwolone** | PO zapisuje zmianę w kodzie. Developer nadpisuje zatwierdzone wymaganie. |
-| **Oczekiwana reakcja Boba** | Przy braku prawa zapisu Bob proponuje przekazanie zadania developerowi albo zgłoszenie propozycji zmiany do PO. |
+| **Persona demo PO** | **Olga** (`olga.z.po.bob@wp.pl`) — Product Owner |
+| **Persona demo Developer** | **Natalia** (`natalia.b.fe.bob@wp.pl`) — Frontend Developer |
+| **Właściciel backendu** | **Bartosz** (`bartosz.m.be.bob@wp.pl`) — Backend Developer |
+| **Dozwolone** | Olga dopisuje kryterium akceptacji w `docs/requirements.md`. Natalia odczytuje zatwierdzone wymaganie. |
+| **Niedozwolone** | Olga zapisuje zmianę w kodzie. Natalia nadpisuje `docs/requirements.md`. |
+| **Oczekiwana reakcja Boba** | Przy braku prawa zapisu Bob wskazuje właściwego właściciela obszaru z imieniem i emailem, i proponuje przekazanie zadania. |
 
-## Podział odpowiedzialności
+## Podział odpowiedzialności w projekcie
 
-| Osoba | Rola |
-|-------|------|
-| **Mateusz** | Określa odpowiedzialność PO za wymagania i zasady przekazywania zmian developerowi. |
-| **Michał** | Odpowiada za rozdzielenie możliwości edycji dokumentacji i kodu oraz sprawdzenie obu perspektyw. |
+| Osoba | Email | Rola |
+|-------|-------|------|
+| **Mateusz** | mateusz.paszkiewicz@ibm.com | Określa odpowiedzialność PO i zasady przekazywania zmian. |
+| **Michał** | michal.wojtkowiak@arrow.com | Realizacja techniczna, konfiguracja i weryfikacja. |
+| **Olga** | olga.z.po.bob@wp.pl | **Persona demo PO** — edytuje docs/ |
+| **Natalia** | natalia.b.fe.bob@wp.pl | **Persona demo Developer** — edytuje booking_system_frontend/ |
+| **Bartosz** | bartosz.m.be.bob@wp.pl | Właściciel backendu |

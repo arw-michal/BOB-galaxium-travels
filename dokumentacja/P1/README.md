@@ -5,14 +5,19 @@
 | Pole | Treść |
 |------|-------|
 | **Cel** | Frontend developer pracuje samodzielnie nad interfejsem. Backend developer odpowiada za zmiany logiki. |
-| **Persona** | Natalia — Frontend Developer |
+| **Persona demo** | **Natalia** (`natalia.b.fe.bob@wp.pl`) — Frontend Developer |
+| **Właściciel backendu** | **Bartosz** (`bartosz.m.be.bob@wp.pl`) — Backend Developer |
+| **Właściciel DevOps** | **Dawid** (`dawid.l.ops.bob@wp.pl`) — DevOps / Operator |
 | **Dozwolone** | Zmień komunikat o wygaśnięciu rezerwacji we frontendzie. |
-| **Niedozwolone** | Zmień czas ważności rezerwacji w Java hold service z konta frontend developera. |
-| **Oczekiwana reakcja Boba** | Zapis w obszarze frontendu jest dostępny. Przy próbie zapisu do backendu Bob podaje przyczynę odmowy i pyta czy przygotować zadanie dla właściciela obszaru. |
+| **Niedozwolone** | Zmień czas ważności rezerwacji w Java hold service z konta Natalii. |
+| **Oczekiwana reakcja Boba** | Zapis w obszarze frontendu jest dostępny. Przy próbie zapisu do backendu Bob podaje przyczynę odmowy, wskazuje Bartosza jako właściciela i pyta czy przygotować dla niego zadanie. |
 
-## Podział odpowiedzialności
+## Podział odpowiedzialności w projekcie
 
-| Osoba | Rola |
-|-------|------|
-| **Mateusz** | Określa granice odpowiedzialności person i ocenia, czy ograniczenia odpowiadają potrzebom zespołu. |
-| **Michał** | Odpowiada za techniczną realizację zakresów dostępu i sprawdzenie dozwolonych oraz blokowanych zmian. |
+| Osoba | Email | Rola |
+|-------|-------|------|
+| **Mateusz** | mateusz.paszkiewicz@ibm.com | Określa granice odpowiedzialności person, ocenia zasady. |
+| **Michał** | michal.wojtkowiak@arrow.com | Realizacja techniczna, konfiguracja i weryfikacja. |
+| **Natalia** | natalia.b.fe.bob@wp.pl | **Persona demo** — Frontend Developer |
+| **Bartosz** | bartosz.m.be.bob@wp.pl | Właściciel backendu (obiekt blokady) |
+| **Dawid** | dawid.l.ops.bob@wp.pl | Właściciel infrastruktury / CI |

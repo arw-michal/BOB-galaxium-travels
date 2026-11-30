@@ -1,18 +1,35 @@
 # CODEOWNERS — Galaxium Travels
+#
+# Mapa własności obszarów kodu według ról w projekcie Galaxium Delivery.
+# Format: <ścieżka>  @<konto-github>
+#
+# Zespół (email → rola):
+#   mateusz.paszkiewicz@ibm.com   → Admin / właściciel zasad
+#   michal.wojtkowiak@arrow.com   → Admin / DevOps
+#   ewa.m.biz.bob@wp.pl           → Sponsor biznesowy
+#   olga.z.po.bob@wp.pl           → Product Owner (Olga)
+#   piotr.w.pm.bob@wp.pl          → Project Manager (Piotr)
+#   natalia.b.fe.bob@wp.pl        → Frontend Developer (Natalia)
+#   bartosz.m.be.bob@wp.pl        → Backend Developer (Bartosz)
+#   dawid.l.ops.bob@wp.pl         → DevOps / Operator (Dawid)
+#
+# UWAGA: Zastąp @arw-michal właściwymi kontami GitHub przed prezentacją.
+# Konta GitHub uczestników warsztatu nie są znane — używamy @arw-michal
+# jako administratora do celów demonstracyjnych.
 
-# Dokumentacja projektowa — właścicielem jest Product Owner
-# Zmiany w docs/ wymagają przeglądu przez PO przed scaleniem
+# Dokumentacja projektowa — właściciel: Olga (Product Owner)
+# Zmiany w docs/ wymagają przeglądu przez PO (Olga)
 docs/                   @arw-michal
 
-# Kod backendu Python — właściciel: Backend Developer
-booking_system_backend/ @arw-michal
-
-# Java Hold Service — właściciel: Backend Developer
-booking_system_inventory_hold_service/ @arw-michal
-
-# Frontend — właściciel: Frontend Developer
+# Frontend — właściciel: Natalia (Frontend Developer)
 booking_system_frontend/ @arw-michal
 
-# CI/CD i infrastruktura — właściciel: DevOps
+# Backend Python — właściciel: Bartosz (Backend Developer)
+booking_system_backend/ @arw-michal
+
+# Java Hold Service — właściciel: Bartosz (Backend Developer)
+booking_system_inventory_hold_service/ @arw-michal
+
+# CI/CD i infrastruktura — właściciel: Dawid (DevOps / Operator)
 .github/                @arw-michal
 scripts/                @arw-michal
