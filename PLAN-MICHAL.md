@@ -158,7 +158,7 @@ Polityka P5 wymaga, żeby wdrożenie bez wymaganej zgody było niemożliwe. Mech
 
 ### T6 — Weryfikacja nadrzędności polityk Bob IDE dla P6
 
-**Status:** `[ ] pending`
+**Status:** `[x] done` _(mechanizmy z T1 realizują P6; scenariusz weryfikacji w dokumentacja/P6/konfiguracja.md)_
 
 **Intent**
 Polityka P6 wymaga, żeby zmiana roli przez użytkownika (np. prośba o Admin) lub zmiana lokalnych preferencji nie zwiększała zakresu dostępu. Realizacja opiera się na politykach grupowych IBM Bob IDE — tryby (modes) w `custom_modes.yaml` są wymuszone przez administratora i mają pierwszeństwo. Michał ma przeprowadzić test: wykonać zablokowaną operację, następnie poprosić Boba o rolę Admin i powtórzyć operację — wynik powinien być taki sam.
