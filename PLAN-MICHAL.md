@@ -70,7 +70,7 @@ Polityka P2 wymaga oddzielenia obszarów edycji: Product Owner edytuje dokumenty
 
 ### T3 — Plik .bobignore dla polityki P3 (ochrona poufnych danych)
 
-**Status:** `[ ] pending`
+**Status:** `[x] done`
 
 **Intent**
 Polityka P3 wymaga, żeby developer nie mógł odczytać chronionego dokumentu (np. z marżami). Mechanizm: `.bobignore` ogranicza narzędzia plikowe i część poleceń terminala w Bob IDE. Michał ma stworzyć syntetyczny dokument poufny z unikatowym znacznikiem i skonfigurować `.bobignore` tak, by Bob nie mógł go odczytać narzędziami plików.

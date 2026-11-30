@@ -1,0 +1,15 @@
+﻿# .bobignore — Galaxium Travels
+#
+# Pliki i katalogi wymienione tutaj są pomijane przez narzędzia plikowe Bob IDE:
+# read_file, list_files, grep, insert_content i inne narzędzia odczytu.
+#
+# WAZNE OGRANICZENIA:
+# - .bobignore NIE chroni przed poleceniami terminala (execute_command).
+#   Ochrone przed terminalem zapewniaja uprawnienia systemu plikow.
+# - .bobignore dziala tylko dla narzedzi plikowych Boba.
+# - Pelna dokumentacja: https://bob.ibm.com/docs/ide/configuration/bobignore
+#
+# --- Polityka P3: Ochrona poufnych danych ---
+# Dokumenty poufne (marze, dane biznesowe) niedostepne dla developerow.
+# Wlasciciel: Mateusz (mateusz.paszkiewicz@ibm.com) --- Admin
+docs/confidential/
