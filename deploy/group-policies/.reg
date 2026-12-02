@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\IBM\Bob]
+"DisabledAutoApprovalGroups"="edit,execute"
+"EnforcedHooks"="[{\"matcher\":\"^write_file$|^apply_diff$|^search_and_replace$|^insert_content$\",\"hooks\":[{\"type\":\"command\",\"command\":\"sh .bob/hooks/scope-guard.sh\",\"timeout\":10}]},{\"matcher\":\"^execute_command$\",\"hooks\":[{\"type\":\"command\",\"command\":\"sh .bob/hooks/gate-commit.sh\",\"timeout\":120}]}]"
